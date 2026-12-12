@@ -30,6 +30,8 @@ pip install "keyscrub[otel]"    # adds the OpenTelemetry exporter wrapper
 
 ### OpenTelemetry: wrap the exporter
 
+This example also needs the OTLP exporter: `pip install opentelemetry-exporter-otlp-proto-http`.
+
 ```python
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
