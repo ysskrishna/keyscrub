@@ -1,4 +1,4 @@
-# keyscrub
+# KeyScrub
 
 [![Tests](https://github.com/ysskrishna/keyscrub/actions/workflows/test.yml/badge.svg)](https://github.com/ysskrishna/keyscrub/actions/workflows/test.yml)
 [![GitHub release](https://img.shields.io/github/v/release/ysskrishna/keyscrub)](https://github.com/ysskrishna/keyscrub/releases)
@@ -110,7 +110,7 @@ Contextual rules (generic assignments, headers) redact **only the value** and ke
 
 Pattern matching is a safety net, not a guarantee: a secret with no known prefix, name or field name will pass through. Keep secrets out of prompts, and keep raw content out of traces when you can. Add your own patterns with `extra=` (see [Custom patterns](#custom-patterns)).
 
-### How keyscrub differs from the alternatives
+### How KeyScrub differs from the alternatives
 
 Other tools cover parts of this. Pick by what you need:
 
