@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "keyscrub"
+version = "0.1.0"
+description = "Strip API keys out of LLM traces, OpenTelemetry spans and logs before any backend stores them"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{name = "ysskrishna"}]
+dependencies = []
+keywords = ["llm", "opentelemetry", "secrets", "redaction", "observability", "api-keys", "security", "genai"]
+
+[project.optional-dependencies]
+otel = ["opentelemetry-sdk>=1.20"]
+test = ["pytest", "opentelemetry-sdk>=1.20", "opentelemetry-exporter-otlp-proto-http"]
+
+[project.urls]
+Homepage = "https://github.com/ysskrishna/keyscrub"
+
+[project.scripts]
+keyscrub = "keyscrub.cli:main"
+
+[tool.setuptools]
+packages = ["keyscrub"]
