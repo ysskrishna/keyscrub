@@ -7,7 +7,7 @@ keyscrub removes API keys, tokens and passwords from text, Python objects, OpenT
 ## Architecture
 
 - `keyscrub/patterns.py`: the detection rules. Each `Pattern` has a kind, a compiled regex, an optional capture group (contextual rules redact only the value, not the name) and an optional `check` that rejects placeholders and code-like values (`looks_real`).
-- `keyscrub/core.py`: `Scrubber` runs every pattern, merges overlapping hits and replaces each secret with `[REDACTED:<kind>:<fingerprint>]`. The fingerprint is the first 8 hex characters of the secret's SHA-256, so the same secret always gets the same marker. It also walks nested dicts and lists and redacts values under secret-named keys.
+- `keyscrub/core.py`: `Scrubber` runs every pattern in order (a later match that overlaps an earlier one is skipped) and replaces each secret with `[REDACTED:<kind>:<fingerprint>]`. The fingerprint is the first 8 hex characters of the secret's SHA-256, so the same secret always gets the same marker. It also walks nested dicts and lists and redacts values under secret-named keys.
 - `keyscrub/otel.py`: `ScrubbingSpanExporter` wraps another `SpanExporter`. For each span it builds a new `ReadableSpan` from public SDK classes when anything needs scrubbing, and passes the original object through otherwise. Never write to private SDK span fields.
 - `keyscrub/logs.py`: `ScrubbingFilter` (scrubs a copy of the record on Python 3.12+, in place before that) and `ScrubbingFormatter` (scrubs the formatted string). Both fail closed: if scrubbing raises, the message is withheld.
 - `keyscrub/cli.py`: `keyscrub scan` and `keyscrub redact`. `scan` must never print the secret itself.
