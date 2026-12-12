@@ -1,27 +1,67 @@
-[build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
-
 [project]
 name = "keyscrub"
-version = "0.1.0"
+version = "1.0.0"
 description = "Strip API keys out of LLM traces, OpenTelemetry spans and logs before any backend stores them"
 readme = "README.md"
 requires-python = ">=3.9"
-license = "MIT"
-authors = [{name = "ysskrishna"}]
+authors = [
+  {name = "Y. Siva Sai Krishna", email = "sivasaikrishnassk@gmail.com"}
+]
+license = {text = "MIT"}
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Topic :: Security",
+  "Topic :: System :: Logging",
+  "Topic :: System :: Monitoring",
+]
+keywords = [
+  "llm",
+  "opentelemetry",
+  "secrets",
+  "redaction",
+  "observability",
+  "api-keys",
+  "security",
+  "genai",
+]
 dependencies = []
-keywords = ["llm", "opentelemetry", "secrets", "redaction", "observability", "api-keys", "security", "genai"]
 
 [project.optional-dependencies]
 otel = ["opentelemetry-sdk>=1.20"]
-test = ["pytest", "opentelemetry-sdk>=1.20", "opentelemetry-exporter-otlp-proto-http"]
+
+[dependency-groups]
+dev = [
+  "pytest",
+  "opentelemetry-sdk>=1.20",
+  "opentelemetry-exporter-otlp-proto-http",
+]
 
 [project.urls]
 Homepage = "https://github.com/ysskrishna/keyscrub"
+Repository = "https://github.com/ysskrishna/keyscrub.git"
+Issues = "https://github.com/ysskrishna/keyscrub/issues"
+Changelog = "https://github.com/ysskrishna/keyscrub/blob/main/CHANGELOG.md"
 
 [project.scripts]
 keyscrub = "keyscrub.cli:main"
 
-[tool.setuptools]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
 packages = ["keyscrub"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
