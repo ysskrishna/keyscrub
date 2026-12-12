@@ -9,7 +9,7 @@
 
 Strip API keys and passwords out of LLM traces, OpenTelemetry spans and Python logs **before** a backend stores them. Pure Python, no native build, no required dependencies.
 
-On 6-8 Dec 2026 an attacker broke into PostHog and took 329 third-party AI provider keys that customers had sent in plain text inside LLM traces, AI chats and SQL queries ([PostHog's write-up](https://posthog.com/blog/posthog-attack-dec-2026)). Any tool that stores prompts is a vault of keys. keyscrub is a small, free, vendor-neutral piece that keeps them out.
+On 6-8 Dec 2026 an attacker broke into PostHog and took 329 third-party AI provider keys that customers had sent in plain text inside LLM traces, AI chats and SQL queries ([PostHog's write-up](https://posthog.com/blog/posthog-attack-dec-2026)). Any tool that stores prompts is a vault of keys. KeyScrub is a small, free, vendor-neutral piece that keeps them out.
 
 ## Features
 
@@ -53,7 +53,7 @@ For every span the wrapper builds a scrubbed copy and passes that to the real ex
 
 Trace and span ids, timestamps, kind, links' contexts and the SDK's dropped-attribute/event/link counters are preserved. A span with nothing to scrub is passed through as the same object.
 
-How this works with the SDK: a finished span is read-only, so a `SpanProcessor` cannot change it for the exporters that run after it. keyscrub does not try. It builds a new `ReadableSpan` from public SDK classes (`ReadableSpan`, `Event`, `Link`, `Status`, `Resource`) and never writes to private SDK fields. The original span is left untouched, so a second exporter on the same provider (for example a local debug exporter) still sees its own, unmodified copy. Scope: spans only. OpenTelemetry Logs and Metrics are not wrapped, and instrumentation-scope attributes and attribute **names** are not scanned.
+How this works with the SDK: a finished span is read-only, so a `SpanProcessor` cannot change it for the exporters that run after it. KeyScrub does not try. It builds a new `ReadableSpan` from public SDK classes (`ReadableSpan`, `Event`, `Link`, `Status`, `Resource`) and never writes to private SDK fields. The original span is left untouched, so a second exporter on the same provider (for example a local debug exporter) still sees its own, unmodified copy. Scope: spans only. OpenTelemetry Logs and Metrics are not wrapped, and instrumentation-scope attributes and attribute **names** are not scanned.
 
 ### Logging
 
@@ -114,7 +114,7 @@ Pattern matching is a safety net, not a guarantee: a secret with no known prefix
 
 Other tools cover parts of this. Pick by what you need:
 
-| | keyscrub | [redact-secret-adapters](https://pypi.org/project/redact-secret-adapters/) | [llm-log-scrub](https://pypi.org/project/llm-log-scrub/) |
+| | KeyScrub | [redact-secret-adapters](https://pypi.org/project/redact-secret-adapters/) | [llm-log-scrub](https://pypi.org/project/llm-log-scrub/) |
 |---|---|---|---|
 | What it is | Python library + CLI: OTel exporter wrapper, `logging` filter/formatter, file scanner | OTel span processor and `logging` filter over the separate `redact-secret` detection engine | CLI that redacts JSONL/text traces |
 | Install footprint | Pure Python, no required deps, Python 3.9+ | Needs `redact-secret`, a **native (Rust) extension**, Python 3.10+; both were 0.1.x betas when this was written | Pure Python, no deps, Python 3.9+ |
@@ -122,13 +122,13 @@ Other tools cover parts of this. Pick by what you need:
 | Live logging + OTel + file scan in one package | Yes | Live logging and OTel; no file-scan CLI | File scan only; no live logging or OTel hook |
 | Detection | Prefix patterns for AI/dev providers, AWS/GitLab, headers, assignments, URL credentials, fingerprints | Broader engine, with opt-in PII detection | Credentials plus PII (emails, phones, IPs) |
 
-Choose **redact-secret-adapters** if you want a larger detector engine and optional PII detection and can accept a native dependency. Choose **llm-log-scrub** if you only need to clean trace files before sharing them, or need PII redaction. Choose **keyscrub** if you want one small pure-Python package that protects live OTel exporters and `logging` and also checks files you already stored. keyscrub does not detect PII such as emails or phone numbers.
+Choose **redact-secret-adapters** if you want a larger detector engine and optional PII detection and can accept a native dependency. Choose **llm-log-scrub** if you only need to clean trace files before sharing them, or need PII redaction. Choose **KeyScrub** if you want one small pure-Python package that protects live OTel exporters and `logging` and also checks files you already stored. KeyScrub does not detect PII such as emails or phone numbers.
 
 (Comparison based on each project's PyPI page in Dec 2026; check their current docs.)
 
 #### Versus the built-ins
 
-| Tool | Gap keyscrub fills |
+| Tool | Gap KeyScrub fills |
 |---|---|
 | Logfire scrubbing | Its docs say it does not check message strings for patterns ("does not detect sensitive content in prose") |
 | Langfuse `mask_otel_spans` | Only covers spans that leave through that Langfuse client; other exporters get an unmodified copy |
@@ -155,7 +155,7 @@ All test secrets are fake and assembled at runtime. See [AGENTS.md](AGENTS.md) f
 
 ## Built and maintained by
 
-keyscrub is built and maintained by:
+KeyScrub is built and maintained by:
 
 | | Name | GitHub | Role |
 |---|------|--------|------|
