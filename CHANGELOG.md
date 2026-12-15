@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-15
+
+### Changed
+
+- Use the product title in the README
+
 ## [1.0.0] - 2026-12-13
 
 ### Added
@@ -20,5 +26,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Zero runtime dependencies; OpenTelemetry is the optional `otel` extra
 - Python 3.9+
 
-[Unreleased]: https://github.com/ysskrishna/keyscrub/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ysskrishna/keyscrub/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/ysskrishna/keyscrub/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ysskrishna/keyscrub/releases/tag/v1.0.0
