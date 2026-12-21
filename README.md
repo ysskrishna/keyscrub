@@ -4,6 +4,8 @@
 [![GitHub release](https://img.shields.io/github/v/release/ysskrishna/keyscrub)](https://github.com/ysskrishna/keyscrub/releases)
 [![PyPI](https://img.shields.io/pypi/v/keyscrub)](https://pypi.org/project/keyscrub/)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/keyscrub?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=BLUE&left_text=downloads)](https://pepy.tech/projects/keyscrub)
+[![Context7](https://img.shields.io/badge/Context7-docs-18181B)](https://context7.com/ysskrishna/keyscrub)
+[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-ask-18181B)](https://deepwiki.com/ysskrishna/keyscrub)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ysskrishna/keyscrub/blob/main/LICENSE)
 [![Author site](https://img.shields.io/badge/author-ysskrishna.space-informational)](https://ysskrishna.space)
 
